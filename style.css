@@ -112,6 +112,16 @@ button[aria-pressed="true"] { background: var(--accent); border-color: var(--acc
 #phases .m button.on { background: var(--accent); color: var(--on-accent); }
 .g-inspect { --c: var(--soft); } .g-cross { --c: var(--cross); } .g-f2l { --c: var(--f2l); } .g-oll { --c: var(--oll); } .g-pll { --c: var(--pll); }
 
+/* sync window */
+#sync-box { width: min(520px, calc(100vw - 32px)); background: var(--mat); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 20px 22px; }
+#sync-box::backdrop { background: rgb(0 0 0 / .5); }
+#sync-box a { color: var(--accent); }
+#sync-box ol { padding-left: 1.3em; display: grid; gap: 8px; }
+#sync-form { display: flex; gap: 8px; }
+#sync-form input { flex: 1; min-width: 0; }
+#sync-error { min-height: 1.4em; margin: 8px 0; }
+#sync-close { margin-top: 14px; }
+
 /* tablets and phones */
 button, select, label { touch-action: manipulation; }
 .solving, .solving * { touch-action: none; -webkit-user-select: none; user-select: none; }

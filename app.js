@@ -72,7 +72,8 @@ try {
   const saved = JSON.parse(localStorage.getItem(STORE));
   if (saved && Array.isArray(saved.sessions) && saved.sessions[saved.current]) data = saved;
 } catch (e) { notice('Your saved times could not be read.'); }
-function save() {
+function save(quiet) { // quiet: these times just came from another device
+  if (!quiet) dispatchEvent(new Event('saved'));
   try { localStorage.setItem(STORE, JSON.stringify(data)); }
   catch (e) { notice('This browser is not saving times. Export them before you close the page.'); }
 }
@@ -240,11 +241,13 @@ function addSolve(ms, penalty) {
 }
 document.querySelectorAll('[data-penalty]').forEach(b => b.onclick = () => {
   selected.penalty = b.dataset.penalty === 'dnf' ? 'dnf' : +b.dataset.penalty;
+  selected.edited = Date.now();
   save(); showSolve(); render(); describe();
 });
 $('delete-solve').onclick = () => {
   const { solves } = session();
   if (!confirm(`Delete this ${label(selected)} solve?`)) return;
+  Merge.forget(data, [selected]);
   solves.splice(solves.indexOf(selected), 1); save(); select(solves[solves.length - 1] || null);
 };
 $('session').onchange = e => { e.target.blur(); switchTo(+e.target.value); };
@@ -254,6 +257,7 @@ $('new-session').onclick = () => {
 $('delete-session').onclick = () => {
   if (!confirm(`Delete ${puzzle().name} ${session().name} and its ${session().solves.length} solves? This can't be undone.`)) return;
   const id = puzzle().id; // stay on the same puzzle
+  Merge.forget(data, session().solves);
   data.sessions.splice(data.current, 1);
   switchTo(sessionFor(id));
 };
@@ -332,7 +336,7 @@ function release(now) {
 function cancel() { clearTimeout(holdTimer); inspectAt = 0; setMode('idle'); showSolve(); tell('cancel'); }
 
 const typing = e => e.target.matches && e.target.matches('input:not([type=checkbox]):not([type=range]), select');
-const onTimer = () => document.body.dataset.tab === 'timer';
+const onTimer = () => document.body.dataset.tab === 'timer' && !$('sync-box').open;
 addEventListener('keydown', e => {
   if (!onTimer()) return;
   if (mode === 'running') { e.preventDefault(); if (!e.repeat) { press(performance.now()); press.key = e.code; } return; }

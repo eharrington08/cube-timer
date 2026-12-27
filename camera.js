@@ -114,7 +114,7 @@
     const old = solve.cam, a = Coach.analyse(last.samples, secs(solve), data.camSense == null ? 0.5 : data.camSense);
     const plan = old && old.plan || Coach.planFor(secs(solve));
     solve.cam = { ...a, plan, confirmed: !!(old && old.confirmed), marks: old && old.confirmed ? old.marks : Coach.guessMarks(plan, secs(solve), a.pauses) };
-    save();
+    solve.edited = Date.now(); save();
   }
   const film = () => last && last.solve === selected && last.url ? last : null;
 
@@ -124,6 +124,7 @@
     else if (what === 'start' && take) take.startAt = at;
     else if (what === 'stop') finish(solve);
     else if (what === 'cancel') drop();
+    else if (what === 'refresh') draw();
     else if (what === 'select') { head = 0; stage = 0; draw(); }
   });
 
@@ -185,7 +186,7 @@
     $('cam-trend').hidden = !tr;
     if (tr) $('cam-trend').textContent = tr.text;
   }
-  function edit(change) { change(selected.cam); save(); draw(); }
+  function edit(change) { change(selected.cam); selected.edited = Date.now(); save(); draw(); }
   $('cam-set').onclick = () => edit(c => { c.marks = Coach.setMark(c.marks, stage, head, secs(selected)); stage = Math.min(stage + 1, c.marks.length - 1); });
   $('cam-skip').onclick = () => edit(c => { c.marks = Coach.setMark(c.marks, stage, stage ? c.marks[stage - 1] : 0, secs(selected)); stage = Math.min(stage + 1, c.marks.length - 1); });
   $('cam-confirm').onclick = () => edit(c => { c.confirmed = true; });

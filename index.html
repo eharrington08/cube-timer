@@ -10,7 +10,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dfe5e4">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#15201f">
 <script>if (location.protocol !== "file:") document.head.append(Object.assign(document.createElement("link"), { rel: "manifest", href: "manifest.webmanifest" }));</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body data-tab="timer">
 <nav class="tabs" aria-label="Pages">
@@ -54,6 +54,7 @@
   <div class="session-foot">
     <label><input type="checkbox" id="inspection"> 15s inspection</label>
     <label><input type="checkbox" id="camera"> Camera coach</label>
+    <button id="sync-open">Sync devices</button>
     <button id="export">Export CSV</button>
     <button id="delete-session">Delete session</button>
   </div>
@@ -149,6 +150,29 @@
     </section>
   </div>
 </main>
+<dialog id="sync-box" aria-labelledby="sync-title">
+  <h2 id="sync-title">Sync devices</h2>
+  <div id="sync-setup">
+    <p>Keep the same times on every device, stored in a private place on your GitHub account. Do this once on each device.</p>
+    <ol>
+      <li>If you don't have one yet, <a href="https://github.com/new?name=cube-timer-data&amp;visibility=private" target="_blank" rel="noopener">make a private repository</a> called <b>cube-timer-data</b>.</li>
+      <li><a href="https://github.com/settings/personal-access-tokens/new?name=Cube%20Timer%20sync&amp;description=Lets%20Cube%20Timer%20save%20times%20to%20cube-timer-data&amp;expires_in=366&amp;contents=write" target="_blank" rel="noopener">Make a key on GitHub</a>. Under <b>Repository access</b>, choose <b>Only select repositories</b>, then <b>cube-timer-data</b>. Press <b>Generate token</b> and copy it.</li>
+      <li>Paste the key here.</li>
+    </ol>
+    <form id="sync-form">
+      <input id="sync-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub key" required>
+      <button id="sync-connect" class="main">Connect</button>
+    </form>
+    <p id="sync-error" role="alert"></p>
+    <p class="soft">The key stays on this device and only opens that one repository. Films, settings and Learn progress don't sync.</p>
+  </div>
+  <div id="sync-on" hidden>
+    <p id="sync-state" role="status"></p>
+    <p class="soft">Times, penalties, deleted solves and camera measurements sync by themselves while the app is open.</p>
+    <div class="row"><button id="sync-now" class="main">Sync now</button><button id="sync-off">Stop syncing here</button></div>
+  </div>
+  <button id="sync-close">Close</button>
+</dialog>
 <div id="learn">
   <aside class="path">
     <div id="learn-sets" role="group" aria-label="What to practise"></div>
@@ -188,13 +212,15 @@
   </div>
 </div>
 <p id="notice" role="status" hidden></p>
-<script src="cube.js"></script>
-<script src="solver.js"></script>
-<script src="trainer.js"></script>
-<script src="puzzles.js"></script>
-<script src="coach.js"></script>
-<script src="app.js"></script>
-<script src="learn.js"></script>
-<script src="camera.js"></script>
+<script src="cube.js?v=4"></script>
+<script src="solver.js?v=4"></script>
+<script src="trainer.js?v=4"></script>
+<script src="puzzles.js?v=4"></script>
+<script src="coach.js?v=4"></script>
+<script src="merge.js?v=4"></script>
+<script src="app.js?v=4"></script>
+<script src="learn.js?v=4"></script>
+<script src="camera.js?v=4"></script>
+<script src="sync.js?v=4"></script>
 </body>
 </html>
